@@ -1,0 +1,26 @@
+name: Runner test
+
+on:
+  workflow_dispatch:
+  push:
+
+permissions: {}
+
+jobs:
+  xcode-27:
+    runs-on: xcode-27
+    steps:
+      - run: sw_vers || uname -a
+      - run: xcodebuild -version || true
+
+  macos-15:
+    runs-on: macos-15
+    steps:
+      - run: sw_vers || uname -a
+      - run: xcodebuild -version || true
+
+  ubuntu-latest:
+    runs-on: ubuntu-latest
+    steps:
+      - run: sw_vers || uname -a
+      - run: xcodebuild -version || true
